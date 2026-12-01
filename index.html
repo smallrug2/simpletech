@@ -264,6 +264,16 @@
   footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
   footer a{padding:6px 0;display:inline-block}
+
+  /* Email chooser */
+  .email-dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);max-width:420px;width:calc(100% - 40px);padding:24px}
+  .email-dialog::backdrop{background:rgba(0,0,0,.55)}
+  .email-dialog h3{margin:0 0 8px;font-size:22px}
+  .email-dialog p{margin:0 0 18px;color:var(--muted)}
+  .email-dialog .email-actions{display:grid;gap:10px}
+  .email-dialog .email-actions .btn{width:100%}
+  .email-dialog .email-close{margin-top:10px;width:100%}
+  .email-dialog .copy-status{min-height:1.4em;margin:10px 0 0;color:var(--teal);font-weight:600}
 </style>
 </head>
 <body>
@@ -303,7 +313,7 @@
         <div class="hero-cta">
           <a class="btn btn-gold" href="tel:+17024172067">Call 702-417-2067</a>
           <a class="btn btn-outline" href="#request">Request service</a>
-          <a class="btn btn-outline" href="mailto:student1adams@gmail.com">Email me</a>
+          <a class="btn btn-outline" id="email-me-btn" href="mailto:student1adams@gmail.com?subject=SimpleTech%20service%20request" aria-haspopup="dialog" aria-controls="email-dialog">Email me</a>
         </div>
         <p class="hero-note">House calls and remote help by appointment. Flat quote before I start — no surprise charges.</p>
         <p class="hours-line"><b>Hours:</b> Monday–Friday, 9 AM – 5 PM</p>
@@ -770,6 +780,19 @@
   </form>
 </div>
 
+
+  <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title">
+    <h3 id="email-dialog-title">Email Kauner</h3>
+    <p>Choose how you&rsquo;d like to email <strong>student1adams@gmail.com</strong> &mdash; it will open with that address already filled in.</p>
+    <div class="email-actions">
+      <a class="btn btn-gold" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=student1adams@gmail.com&amp;su=SimpleTech%20service%20request" target="_blank" rel="noopener">Open Gmail</a>
+      <a class="btn btn-outline" href="mailto:student1adams@gmail.com?subject=SimpleTech%20service%20request">Open my email app</a>
+      <button class="btn btn-outline" type="button" id="email-copy-btn">Copy email address</button>
+    </div>
+    <p class="copy-status" id="email-copy-status" aria-live="polite"></p>
+    <button class="btn btn-outline email-close" type="button" id="email-dialog-close">Cancel</button>
+  </dialog>
+
 <script>
   (function(){
     var form = document.getElementById('request-form');
@@ -901,6 +924,29 @@
     });
     function ask(q){ if(!q||!q.trim()) return; add(esc(q),'user'); add(answer(q),'bot'); }
     form.addEventListener('submit', function(e){ e.preventDefault(); var v=input.value; input.value=''; ask(v); });
+  })();
+
+  (function(){
+    var btn=document.getElementById('email-me-btn'), dlg=document.getElementById('email-dialog');
+    if(!btn||!dlg) return;
+    btn.addEventListener('click', function(e){
+      if(typeof dlg.showModal==='function'){ e.preventDefault(); dlg.showModal(); }
+    });
+    var closeBtn=document.getElementById('email-dialog-close');
+    if(closeBtn) closeBtn.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
+    var copyBtn=document.getElementById('email-copy-btn'), status=document.getElementById('email-copy-status');
+    if(copyBtn) copyBtn.addEventListener('click', function(){
+      var email='student1adams@gmail.com';
+      function done(){ if(status) status.textContent='Copied: '+email; }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(err){ if(status) status.textContent='Copy did not work \u2014 the address is '+email; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(email).then(done).catch(fallback); } else { fallback(); }
+    });
   })();
 </script>
 </body>
