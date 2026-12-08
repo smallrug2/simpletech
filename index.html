@@ -300,7 +300,7 @@
       <div class="price-row"><span>Wi-Fi setup and security</span><span class="amt">$75–$125 flat</span></div>
       <div class="price-row"><span>New computer setup + moving your files</span><span class="amt">$60 flat</span></div>
       <div class="price-row"><span>RAM or SSD upgrade — labor only</span><span class="amt">$50 + parts</span></div>
-      <div class="price-row"><span>Custom PC build — labor only</span><span class="amt">$125 + parts</span></div>
+      <div class="price-row"><span>Custom PC build — labor only</span><span class="amt">$150 + parts</span></div>
     </div>
     <p class="big-note">Parts are at cost, with no markup. You get a flat quote before I start — no surprise charges.</p>
   </div>
@@ -325,7 +325,7 @@
       <div class="box">
         <p class="tag">HOUSE CALL — IN PAHRUMP</p>
         <h3>I come to you</h3>
-        <p>By appointment. Flat quote first.</p>
+        <p>By appointment. Flat quote first. No travel fee for house calls in Pahrump.</p>
         <ul>
           <li>Won't turn on, or new parts</li>
           <li>Wi-Fi dead spots</li>
@@ -383,7 +383,7 @@
     <div class="faq-item"><h3>How does the $40 diagnostic work?</h3><p>The $40 pays for finding the problem. If I fix it, the $40 counts toward the repair.</p></div>
     <div class="faq-item"><h3>Do you mark up parts?</h3><p>No. Parts are at cost. I show you the price first, and labor is charged on its own.</p></div>
     <div class="faq-item"><h3>Remote help or a house call?</h3><p>Remote help fits slow computers, viruses, and email trouble. A house call fits hardware, Wi-Fi, and new setups.</p></div>
-    <div class="faq-item"><h3>What are your hours?</h3><p>Monday–Friday, 9 AM – 5 PM. After hours, email me and I will reply by email.</p></div>
+    <div class="faq-item"><h3>What are your hours?</h3><p>Monday–Friday, 9 AM – 5 PM. After hours, email me and I will reply by email.</p></div><div class="faq-item"><h3>Is there a warranty?</h3><p>Yes. If the same problem comes back within 30 days of my repair, I will fix it again at no extra labor cost. Parts are covered by the part maker's own warranty.</p></div>
   </div>
 </section>
 
@@ -600,12 +600,12 @@
       var t=q.toLowerCase();
       if(/hour|open|available|when|weekend|saturday|sunday/.test(t)) return 'SimpleTech hours are <b>Monday through Friday, 9 AM to 5 PM</b>. No weekend hours are listed on this site. Outside those hours, Kauner will reply by email \u2014 use the <a href="#request">request form</a> (it emails student1adams@gmail.com) or email <a href="mailto:student1adams@gmail.com">student1adams@gmail.com</a> directly.';
       if(/remote|screen share/.test(t)) return 'Yes \u2014 <b>Remote Help</b> covers troubleshooting, virus cleanup, setup, and Wi-Fi help over the phone or by screen share, by appointment. It is <b>$50/hr, 1-hour minimum</b> \u2014 the same rate as in-person \u2014 with <b>no travel fee</b>. Book it through the <a href="#request">request form</a> or call <a href="tel:+17024172067">702-417-2067</a>.';
-      if(/price|cost|charge|how much|rate|fee/.test(t)) return 'Prices on this site: <b>$50/hr</b> hourly service and remote help (1-hour minimum, no travel fee for remote), <b>$40</b> diagnostic (credited toward the repair), <b>$75 flat</b> virus &amp; malware cleanup, <b>$75\u2013$125 flat</b> Wi-Fi / network setup, <b>$60 flat</b> new computer setup + data transfer, <b>$50 + parts</b> RAM / SSD upgrade, and <b>$125 + parts</b> custom PC build. Parts are at cost and you get a flat quote before work starts. Full list: <a href="#pricing">starting rates</a>.';
+      if(/price|cost|charge|how much|rate|fee/.test(t)) return 'Prices on this site: <b>$50/hr</b> hourly service and remote help (1-hour minimum, no travel fee for remote), <b>$40</b> diagnostic (credited toward the repair), <b>$75 flat</b> virus &amp; malware cleanup, <b>$75\u2013$125 flat</b> Wi-Fi / network setup, <b>$60 flat</b> new computer setup + data transfer, <b>$50 + parts</b> RAM / SSD upgrade, and <b>$150 + parts</b> custom PC build. Parts are at cost and you get a flat quote before work starts. Full list: <a href="#pricing">starting rates</a>.';
       if(/service|offer|fix|repair|build|virus|wi-fi|wifi|printer|setup|do you do/.test(t)) return 'Services listed here: computer repair &amp; speed-ups, custom PC builds, home Wi-Fi &amp; network setup, virus / malware &amp; scam protection, new computer setup &amp; data transfer, printers / smart TVs / smart home help, and <b>remote help</b> by phone or screen share. Details: <a href="#services">services</a>.';
       if(/book|appointment|schedule|request|house call/.test(t)) return 'Booking is by appointment. Call or text <a href="tel:+17024172067">702-417-2067</a>, email <a href="mailto:student1adams@gmail.com">student1adams@gmail.com</a>, or use the <a href="#request">request form</a> \u2014 it opens an email to Kauner with your details filled in. You get a flat quote before any work starts. House calls are here in Pahrump; remote help is by phone or screen share.';
       if(/area|where|pahrump|location|las vegas/.test(t)) return 'SimpleTech is based in <b>Pahrump, Nevada</b> and serves customers in person here in town, plus remote help by appointment. No street address is listed on this site. '+CONTACT;
       if(/contact|email|phone|call|text|reach|human|kauner/.test(t)) return 'You can reach Kauner at <a href="tel:+17024172067">702-417-2067</a> (call or text) or <a href="mailto:student1adams@gmail.com">student1adams@gmail.com</a>. The <a href="#request">request form</a> also emails him with your details filled in. Hours are Mon\u2013Fri, 9 AM\u20135 PM.';
-      if(/guarantee|warranty|how long|how fast|same day/.test(t)) return 'This site does not list guarantees, warranties, or turnaround times, so I cannot promise those. Ask Kauner directly: '+CONTACT;
+      if(/guarantee|warranty|how long|how fast|same day/.test(t)) return 'Repairs come with a 30-day labor warranty — if the same problem comes back within 30 days, Kauner fixes it again at no extra labor cost. Parts are covered by the part maker's own warranty.';
       if(/hello|^hi|hey/.test(t)) return 'Hi! I am the site\u2019s simple automated helper \u2014 not a real person. Ask me about services, pricing, remote help, hours (Mon\u2013Fri 9\u20135), or how booking works.';
       return 'I do not have an answer for that from what is on this site \u2014 I only know the services, prices, hours, and booking info listed here, and I will not guess. '+CONTACT;
     }
