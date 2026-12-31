@@ -188,8 +188,9 @@
   /* Mobile sticky call bar */
   .callbar{display:none}
   @media(max-width:759px){
-    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark);border-top:3px solid var(--gold-bright);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .callbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark);border-top:3px solid var(--gold-bright);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
     .callbar a{flex:1}
+    .callbar .btn-outline{color:#fff;border-color:#fff}
   }
 
   dialog#email-dialog{border:2px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:26px;font-size:19px;line-height:1.6}
@@ -259,7 +260,7 @@
       <div class="hero-cta">
         <a class="btn btn-gold" href="tel:+17024172067">Call or text 702-417-2067</a>
         <a class="btn btn-outline" href="#request">Request help</a>
-        <a class="btn btn-outline" id="email-me-btn" href="mailto:student1adams@gmail.com?subject=SimpleTech%20service%20request" aria-haspopup="dialog" aria-controls="email-dialog">Email me</a>
+        <a class="btn btn-outline email-open-btn" id="email-me-btn" href="mailto:student1adams@gmail.com?subject=SimpleTech%20service%20request" aria-haspopup="dialog" aria-controls="email-dialog">Email me</a>
       </div>
       <p class="hero-note">Mon–Fri · 9 AM – 5 PM · By appointment · Flat quote before I start</p>
     </div>
@@ -474,7 +475,7 @@
   </div>
 </footer>
 
-<div class="callbar"><a class="btn btn-gold" href="tel:+17024172067">Call 702-417-2067</a></div>
+<div class="callbar"><a class="btn btn-gold" href="tel:+17024172067">Call 702-417-2067</a><a class="btn btn-outline email-open-btn" href="mailto:student1adams@gmail.com?subject=SimpleTech%20service%20request" aria-haspopup="dialog" aria-controls="email-dialog">Email me</a></div>
 
 <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title">
   <h3 id="email-dialog-title">Email Kauner</h3>
@@ -623,11 +624,14 @@
   })();
 
   (function(){
-    var btn=document.getElementById('email-me-btn'), dlg=document.getElementById('email-dialog');
-    if(!btn||!dlg) return;
-    btn.addEventListener('click', function(e){
-      if(typeof dlg.showModal==='function'){ e.preventDefault(); dlg.showModal(); }
-    });
+    var dlg=document.getElementById('email-dialog');
+    if(!dlg) return;
+    var btns=document.querySelectorAll('.email-open-btn');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', function(e){
+        if(typeof dlg.showModal==='function'){ e.preventDefault(); dlg.showModal(); }
+      });
+    }
     var closeBtn=document.getElementById('email-dialog-close');
     if(closeBtn) closeBtn.addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
